@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+body {
+  font-family: 'Oswald', sans-serif;
+}
+
+
+.input {
+    @apply w-full p-2 border rounded-md shadow-sm;
+  }
+  
+  .btn {
+    @apply px-4 py-2 rounded-md font-medium text-white shadow-md;
+  }
+  
+  .btn.blue {
+    @apply bg-blue-500 hover:bg-blue-600;
+  }
+  
+  .btn.green {
+    @apply bg-green-500 hover:bg-green-600;
+  }
+  
+  .btn.red {
+    @apply bg-red-500 hover:bg-red-600;
+  }
+  
+  .th {
+    @apply px-4 py-2 bg-gray-100 border font-semibold text-left;
+  }
+  
+  .td {
+    @apply px-4 py-2 border;
+  }
+
+
+
+@layer utilities {
+  .typewriter {
+    display: inline-block;
+    overflow: hidden;
+    border-right: 2px solid #4b5563;
+    white-space: nowrap;
+    animation: typing 3s steps(var(--steps), end), blink-caret 0.75s step-end infinite;
+    --steps: 30;
+  }
+
+  @keyframes typing {
+    from {
+      width: 0;
+    }
+    to {
+      width: var(--width, 30ch);
+    }
+  }
+
+  @keyframes blink-caret {
+    0%, 100% {
+      border-color: transparent;
+    }
+    50% {
+      border-color: #4b5563;
+    }
+  }
+}
+
+
+input[type="date"].dark-calendar::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor:pointer;
+}
+
+
+.force-compatible-colors * {
+  color: #000 !important; /* o cualquier color hex/rgb */
+  background-color: #fff !important;
+}
