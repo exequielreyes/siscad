@@ -56,6 +56,7 @@ const Asistencia = () => {
 
   const handleProfesorChange = async (opcion) => {
     setProfesor(opcion);
+    setJustificacionRegistrada(false);
     if (opcion) {
       const profesorSeleccionado = profesores.find(
         (prof) => prof.idProfesor === opcion.value
@@ -503,6 +504,9 @@ const registrarAusencia = async () => {
               setObservacion("");
               setAsistencia(null);
               setCurso([]);
+
+              setJustificacionRegistrada(false); // Oculta el cartel verde
+    setTipoAusencia(""); // Resetea el radio button
             }}
             className={`mb-4 w-96 p-2 rounded-md cursor-pointer  ${ theme === 'dark' ? 'bg-[#202427] border' : 'bg-gray-200 text-black' }`}
           >
@@ -667,6 +671,22 @@ const registrarAusencia = async () => {
                   Justificada
                 </label>
               </div>
+{justificacionRegistrada && (
+                <div className={`mt-4 p-3 rounded-md border border-l-4 ${theme === 'dark' ? 'bg-green-900/40 border-green-500 text-green-200' : 'bg-green-50 border-green-500 text-green-800'}`}>
+                  <div className="flex items-start gap-2">
+                    <span className="text-xl">✅</span>
+                    <div>
+                      <p className="font-bold text-sm">Justificación subida</p>
+                      <p className="text-xs mt-1">
+                        El archivo se guardó correctamente. Para finalizar, presiona el botón <span className="font-bold">"Registrar Ausencia."</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+
+
                {/* {justificacionRegistrada && (
                 <p className="text-green-500 mt-2 text-sm font-medium">
                   ✅ Justificación registrada
@@ -848,7 +868,8 @@ const registrarAusencia = async () => {
             <label className="block text-sm font-medium mb-1">
               Comprobante/documento
             </label>
-            <div className="mb-4 p-4 border border-dashed rounded text-center cursor-pointer text-blue-600 hover:text-blue-800">
+            {/* esto va */}
+            {/* <div className="mb-4 p-4 border border-dashed rounded text-center cursor-pointer text-blue-600 hover:text-blue-800">
               <input
                 type="file"
                 accept=".pdf,image/*"
@@ -865,7 +886,54 @@ const registrarAusencia = async () => {
                 Subir archivo
               </label>
               <p className="text-xs text-gray-500">PDF o imagen hasta 5MB</p>
-            </div>
+            </div> */}
+
+<div className={`mb-4 p-4 border border-dashed rounded text-center ${justificacion.archivo ? 'border-green-500 bg-green-50/10' : 'cursor-pointer text-blue-600 hover:text-blue-800'}`}>
+  <input
+    type="file"
+    accept=".pdf,image/*"
+    className="hidden"
+    id="archivoInput"
+    onChange={(e) =>
+      setJustificacion({
+        ...justificacion,
+        archivo: e.target.files[0],
+      })
+    }
+  />
+  
+  {/* AQUI ESTA EL CAMBIO: Condicional para ver si hay archivo */}
+  {justificacion.archivo ? (
+    <div className="flex flex-col items-center">
+      <p className="text-green-500 font-semibold text-sm">
+        ✅ Archivo cargado:
+      </p>
+      <p className={`text-sm mt-1 truncate max-w-[200px] ${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'}`}>
+        {justificacion.archivo.name}
+      </p>
+      <label 
+        htmlFor="archivoInput" 
+        className="text-xs text-blue-500 hover:underline cursor-pointer mt-2"
+      >
+        Cambiar archivo
+      </label>
+    </div>
+  ) : (
+    <>
+      <label htmlFor="archivoInput" className="cursor-pointer block w-full h-full">
+        Subir archivo
+      </label>
+      <p className="text-xs text-gray-500">PDF o imagen hasta 5MB</p>
+    </>
+  )}
+</div>
+
+
+
+
+
+
+
 
             <label className="block text-sm font-medium mb-1">
               Observaciones

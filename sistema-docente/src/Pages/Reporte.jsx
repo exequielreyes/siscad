@@ -164,6 +164,7 @@ const Reporte = () => {
           value: prof.idProfesor,
           label: prof.nombre,
           turno: prof.turno,
+          dni: prof.dni,
         }));
         setProfesores(opciones);
       } catch (error) {
@@ -194,6 +195,7 @@ const Reporte = () => {
         value: prof.idProfesor,
         label: prof.nombre,
         turno: prof.turno,
+        dni: prof.dni,
       }));
 
     setProfesores(filtrados);
@@ -302,6 +304,9 @@ const Reporte = () => {
       doc.setFontSize(12);
       doc.text(`Docente: ${nombreProfesor}`, 20, 45);
 
+      const dniProfesor = profesorSeleccionado.dni || "No registrado";
+      doc.text(`DNI: ${dniProfesor}`, 20, 51);
+
       if (vista === "Semanal" || vista === "Mensual") {
         doc.text(`Tipo de Reporte: ${vista}`, 20, 52);
       }
@@ -407,6 +412,42 @@ const Reporte = () => {
           startY + 148
         );
       }
+
+
+      const margenDerecho = 20;
+      const margenAbajo = 22; 
+      const largoLinea = 60;  
+      
+     
+      const xInicioLinea = pageWidth - margenDerecho - largoLinea;
+      const xFinLinea = pageWidth - margenDerecho;
+      const yPosicion = pageHeight - margenAbajo;
+
+      
+      doc.setDrawColor(0); 
+      doc.setLineWidth(0.5); 
+      doc.setLineDash([1, 1], 0); 
+
+      
+      doc.line(xInicioLinea, yPosicion, xFinLinea, yPosicion);
+
+      
+      doc.setLineDash([]); 
+
+    
+      doc.setFontSize(10);
+      doc.setTextColor(0, 0, 0);
+      doc.text(
+        "Firma de autoridad superior", 
+        xInicioLinea + (largoLinea / 2), 
+        yPosicion + 5, 
+        { align: "center" }
+      );
+
+
+
+
+
 
       // Guardar y registrar
       doc.save(`Reporte_${nombreProfesor}.pdf`);

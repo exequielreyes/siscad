@@ -44,6 +44,7 @@ const Perfil = () => {
     await updatePerfil(data);
     const updated = await getPerfil();
     setAdmin(updated.data);
+    window.dispatchEvent(new Event("perfilActualizado"));
     setModalOpen(false);
   };
 

@@ -18,11 +18,34 @@ const Header = () => {
     setTheme(theme === "light" ? "dark" : "light");
   };
 
-  useEffect(() => {
-    getPerfil().then((res) => {
-      setAdmin(res.data);
-    });
+// este va
+
+  // useEffect(() => {
+  //   getPerfil().then((res) => {
+  //     setAdmin(res.data);
+  //   });
+  // }, []);
+
+useEffect(() => {
+    // 1. Definimos la función de carga
+    const cargarDatosAdmin = () => {
+      getPerfil().then((res) => {
+        setAdmin(res.data);
+      });
+    };
+
+    // 2. Cargamos los datos apenas se monta el componente (como hacías antes)
+    cargarDatosAdmin();
+
+    // 3. Nos ponemos a escuchar el evento "perfilActualizado"
+    window.addEventListener("perfilActualizado", cargarDatosAdmin);
+
+    // 4. IMPORTANTE: Limpiar el evento cuando el componente se desmonte
+    return () => {
+      window.removeEventListener("perfilActualizado", cargarDatosAdmin);
+    };
   }, []);
+
 
   const handleLogout = () => {
     logout();

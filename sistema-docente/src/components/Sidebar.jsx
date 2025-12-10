@@ -81,7 +81,7 @@ const Sidebar = () => {
         <div className="text-center mb-4">
           <Link to="/home">
             <img
-              src="/LogoSisClaro.png"
+              src={theme === "dark" ? "/LogoSisClaro.png" : "/SisCADLogoClaro.png"}
               alt="Logo"
               className="w-[150px] h-[159px] mx-auto mb-4"
             />
